@@ -568,26 +568,6 @@ h2 {
 .tile:hover {
   filter: brightness(1.05);
 }
-.terminal {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  background:
-    radial-gradient(ellipse at 50% 110%, #115849, transparent 74%), #071716;
-  color: #fff;
-  font-size: 5vw;
-  font-weight: bold;
-  letter-spacing: -0.065em;
-}
-.terminal span {
-  color: #87ffd3;
-  letter-spacing: 0.07em;
-}
-.terminal small:before {
-  display: none;
-}
 .summary {
   display: grid;
   align-items: center;
@@ -768,12 +748,6 @@ footer div a:last-child {
   }
   .tile[data-position="-1"] {
     transform: translateX(-89%) translateZ(-26vw) rotateY(28deg);
-  }
-  .terminal {
-    font-size: 9vw;
-  }
-  .terminal small {
-    font-size: 9px;
   }
   .summary {
     gap: 14px;

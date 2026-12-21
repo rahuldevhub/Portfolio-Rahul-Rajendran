@@ -11,7 +11,7 @@ const result = await build({
   loader: { ".webp": "dataurl", ".jpg": "dataurl", ".pdf": "base64" },
   legalComments: "inline",
 });
-const css = readFileSync(style, "utf8");
+const css = [style, ...(["src/main.tsx", "src/CrmStudy.tsx"].includes(entry) ? ["src/crm-art.css"] : [])].map(file => readFileSync(file, "utf8")).join("\n");
 const script = result.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 return `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,14 +33,15 @@ writeFileSync("dist/work/ask-rahul/index.html", ask);
 mkdirSync("dist/work/ritera", { recursive: true });
 writeFileSync("dist/work/ritera/index.html", ritera);
 writeFileSync("dist/index.html", page);
-const studies = new Map();
-for (const [slug, name] of [["infinity-gst", "LedgerFlow"], ["trackpwd", "TrackPWD"]]) {
-  const html = await render("src/LegacyStudy.tsx", "src/legacy.css", name + " · Rahul Rajendran", name + " case study by Rahul Rajendran");
-  const route = "/work/" + slug;
-  studies.set(route, html);
-  mkdirSync("dist" + route, {recursive:true});
-  writeFileSync("dist" + route + "/index.html", html);
-}
+const crm = await render("src/CrmStudy.tsx", "src/crm.css", "Ritera CRM · Rahul Rajendran",
+  "How I built Ritera Publishing’s internal CRM for lead assignment, follow-ups and conversion reporting.");
+mkdirSync("dist/work/ritera-crm", {recursive:true});
+writeFileSync("dist/work/ritera-crm/index.html", crm);
+const studies = new Map([["/work/ritera-crm", crm]]);
+const ledger = await render("src/LegacyStudy.tsx", "src/legacy.css", "LedgerFlow · Rahul Rajendran", "LedgerFlow case study by Rahul Rajendran");
+studies.set("/work/infinity-gst", ledger);
+mkdirSync("dist/work/infinity-gst", {recursive:true});
+writeFileSync("dist/work/infinity-gst/index.html", ledger);
 if (process.argv.includes("--serve")) {
   createServer((req, res) => {
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });

@@ -1,0 +1,26 @@
+.crmArt{display:block;position:relative;container-type:inline-size;width:100%;height:100%;text-align:left;color:white;background:radial-gradient(ellipse at 75% 40%,#619cff,transparent 55%),linear-gradient(130deg,#081d88,#154ffc 64%,#0925ae);isolation:isolate;overflow:hidden}
+.crmArt:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:5cqw 5cqw;mask-image:linear-gradient(105deg,transparent,#000)}
+.crmWord{position:absolute;left:8%;top:50%;transform:translateY(-50%);font:700 17cqw/.95 Arial,sans-serif;letter-spacing:-.09em}
+.crmWord span{display:flex;align-items:center;gap:1cqw;font:700 2.4cqw Arial,sans-serif;letter-spacing:.23em;margin-bottom:1.6cqw}
+.crmWord span:last-child{font:500 3.1cqw Arial,sans-serif;letter-spacing:-.045em;margin:2cqw 0 0}
+.crmArt svg{width:1.3em;height:1.3em}
+.crmDeck{position:absolute;width:34cqw;left:54%;top:50%;transform:translateY(-50%) rotate(9deg);font:500 2cqw Arial,sans-serif;letter-spacing:-.03em}
+.crmDeck:before,.crmDeck:after,.crmSheet{display:block;content:"";border-radius:3cqw;border:1px solid #fff9;box-shadow:0 .5cqw .2cqw #93acf8,0 2cqw 4cqw #00105255;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.crmDeck:before,.crmDeck:after{position:absolute;inset:0;z-index:-2;background:#76abff;transform:translate(-4cqw,-2cqw) rotate(-24deg)}
+.crmDeck:after{transform:translate(-2cqw,-1cqw) rotate(-12deg);background:#c0d7ff;z-index:-1}
+.crmSheet{background:linear-gradient(150deg,#fff,#eaf0ff);padding:3cqw 3cqw 5cqw;color:#53628b}
+.crmSheet>span{display:flex;align-items:center;justify-content:space-between;padding:1.35cqw 0;border-top:1px solid #d1ddf7}
+.crmSheet>span:first-child{border:0;justify-content:start;gap:1.2cqw;color:#102665;font-size:3.1cqw;font-weight:700;padding:0 0 2cqw}
+.crmSheet b{color:#102665}
+.crmSheet svg,.crmWon svg{background:#dce9ff;color:#2257f9;padding:.3em;border-radius:50%;height:1.85em;width:1.85em}
+.crmPhone,.crmWon{position:absolute;display:flex;align-items:center;gap:1cqw;font-weight:700;color:#074634;background:linear-gradient(#b9ffdc,#69f4b0);box-shadow:0 .45cqw .1cqw #32bf93,0 2cqw 3cqw #0e2a8855,inset 0 .2cqw .4cqw white;transition:transform .55s}
+.crmWon{padding:1.2cqw 2.4cqw;border-radius:8cqw;bottom:-4cqw;left:-4cqw;transform:rotate(-16deg);font-size:2.6cqw}
+.crmWon svg{background:#00573c;color:white;width:1.4em;height:1.4em}
+.crmPhone{top:-5cqw;right:-4cqw;background:linear-gradient(145deg,#698dff,#073be6);color:white;font-size:4cqw;padding:2cqw;border-radius:2.6cqw;box-shadow:0 .6cqw .1cqw #1233ca,0 2cqw 4cqw #0c259069,inset 0 .2cqw .5cqw #fff9}
+.crmArt.compact{background:none;overflow:visible}
+.compact .crmDeck{left:50%;transform:translate(-50%,-50%) scale(1.7) rotate(8deg)}
+@media(prefers-reduced-motion:no-preference){
+:is(.tile:hover,.tile:focus-visible,.compact:hover) .crmDeck:before{transform:translate(-7cqw,-3cqw) rotate(-34deg)}
+:is(.tile:hover,.tile:focus-visible,.compact:hover) .crmWon{transform:translate(-2cqw,1cqw) rotate(-11deg)}
+:is(.tile:hover,.tile:focus-visible,.compact:hover) .crmPhone{transform:translate(1cqw,-1cqw) rotate(10deg)}
+}

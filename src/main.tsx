@@ -1,3 +1,4 @@
+import { CrmArt } from "./CrmArt";
 import { Toolkit } from "./Toolkit";
 import { AskCover, AskLinks, askPath } from "./Ask";
 import { Lab } from "./Lab";
@@ -33,6 +34,13 @@ const projects = [
       "A full-stack dashboard for tracking book sales, royalties and payouts, built with TypeScript and Supabase.",
   },
   {
+    title: "Ritera CRM",
+    type: "Internal tool · Sales",
+    slug: "ritera-crm",
+    image: "",
+    description: "A Next.js and Supabase CRM for assigning leads, scheduling follow-ups and tracking sales credit as ownership changes.",
+  },
+  {
     title: "Ask Rahul",
     type: "AI · Retrieval",
     slug: "ask-rahul",
@@ -46,14 +54,6 @@ const projects = [
     image: ledger,
     description:
       "I connected quotations, invoices and payments so businesses could track cash flow and prepare GST reports from the same records.",
-  },
-  {
-    title: "TrackPWD",
-    type: "Security",
-    slug: "trackpwd",
-    image: "",
-    description:
-      "I designed a credential monitor that checks for exposure without keeping a copy of the passwords it checks.",
   },
 ];
 
@@ -118,13 +118,8 @@ function Work() {
                 offset ? setSelected(i) : location.assign(p.slug === "ritera" ? casePath : p.slug === "ask-rahul" ? askPath : base + p.slug)
               }
             >
-              {p.slug === "ritera" ? <RiteraCover /> : p.slug === "ask-rahul" ? <AskCover /> : p.image ? (
+              {p.slug === "ritera" ? <RiteraCover /> : p.slug === "ask-rahul" ? <AskCover /> : p.slug === "ritera-crm" ? <CrmArt /> : (
                 <img src={p.image} alt="" draggable={false} />
-              ) : (
-                <span className="terminal">
-                  TrackPWD<span>••••••••••</span>
-                  <small>Privacy-first monitoring</small>
-                </span>
               )}
             </button>
           );
