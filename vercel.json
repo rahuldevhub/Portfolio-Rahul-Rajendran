@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/work/author-dashboard", "destination": "/work/ritera", "permanent": false },
+    { "source": "/work/ar-:slug", "destination": "/#lab", "permanent": false }
+  ]
+}
